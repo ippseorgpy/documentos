@@ -1,0 +1,9 @@
+# Normalización de finales de línea y tipos de archivo
+* text=auto eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
