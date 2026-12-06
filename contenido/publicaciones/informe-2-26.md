@@ -128,8 +128,8 @@ Sería realizada en 2 etapas, con financiamiento de la [EBY](https://eby.gov.py/
 
 | Etapa | Alcance | Costo directo | Costo unitario |
 |---|---|---|---|
-| Primera | 3 unidades de 155 MW (operan sin Embalse Compensador) | US\$ 1.120 millones | 2.400 US\$/kW |
-| Segunda | 7 unidades de 155 MW (requiere Embalse Compensador previo: ITACORÁ-ITATÍ o ITAYBATÉ) | US\$ 2.600 millones | 2.400 US\$/kW |
+| Primera | 3 unidades generadoras adicionales de 155 MW c/u, que pueden operar sin Embalse Compensador (según estudios realizados) | US\$ 1.120 millones | 2.400 US\$/kW |
+| Segunda | 7 unidades generadoras adicionales de 155 MW c/u, que depende de la construcción y habilitación previa del Embalse Compensador aguas abajo (ITACORÁ-ITATÍ, o ITAYBATÉ) | US\$ 2.600 millones | 2.400 US\$/kW |
 
 **Cronograma estimado:** plazo total 14 años
 *   **2027 – 2031 (5 años):** Negociaciones con Argentina, estudios varios (factibilidad, impacto social y ambiental, etc.), licencias, ingeniería, forma de construcción y financiamiento, elaboración PBC, licitaciones, adjudicaciones y contratos.
@@ -232,7 +232,7 @@ Su realización está relacionada con:
 | Energía estimada | 3.000 GWh/año |
 | Factor de Planta | 25 % |
 | Operación | Central de “Punta” |
-| Ubicación | entre el Vertedero y la Subestación Margen Derecha, por motivos de construcción |
+| Ubicación | la mejor localización estudiada para su implantación es entre el Vertedero y la Subestación Margen Derecha, por motivos de construcción |
 
 **Costo estimado:** US\$ 1.600 millones costo directo; 1.150 US\$/kW instalado. El financiamiento será definido por las Altas Partes.
 

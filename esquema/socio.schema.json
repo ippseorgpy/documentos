@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/ippseorgpy/documentos/main/esquema/socio.schema.json",
+  "title": "Socio del IPPSE",
+  "description": "Cabecera de un archivo de contenido/socios/. Solo se publican socios que autorizaron por escrito la publicación de su nombre.",
+  "type": "object",
+  "required": [
+    "nombre",
+    "categoria",
+    "especialidad",
+    "consentimiento"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "nombre": {
+      "type": "string",
+      "minLength": 3,
+      "description": "Nombre con título profesional."
+    },
+    "categoria": {
+      "type": "string",
+      "enum": [
+        "fundador",
+        "adherente",
+        "emerito",
+        "colectivo"
+      ],
+      "description": "Categoría de socio (Estatutos, art. 18)."
+    },
+    "especialidad": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Área de desempeño. El directorio se agrupa por este campo."
+    },
+    "consentimiento": {
+      "const": true,
+      "description": "Constancia de la autorización escrita del socio."
+    }
+  }
+}

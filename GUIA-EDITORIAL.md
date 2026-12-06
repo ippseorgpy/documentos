@@ -25,7 +25,11 @@ Instituto de Profesionales Paraguayos del Sector Eléctrico (IPPSE).
 
 1. Se copia la plantilla correspondiente de la carpeta `plantillas/` a la carpeta de destino.
 2. Se completan los datos de la cabecera y el texto del documento.
-3. Se incorporan los cambios al repositorio. El sitio web se actualiza en pocos minutos.
+3. Se incorporan los cambios al repositorio. El sitio web se actualiza dentro de la hora
+   siguiente.
+
+La conversión de un informe en PDF puede encargarse a un asistente de inteligencia
+artificial, según el procedimiento descrito en el [README](README.md#incorporación-de-un-informe-con-asistencia-de-inteligencia-artificial).
 
 ### 1.2 Nombre de los archivos
 
@@ -64,6 +68,14 @@ Texto del documento.
   `###`. El título del documento se toma de la cabecera y no se repite en el texto.
 
 ### 1.5 Control de errores
+
+Cada cambio se revisa automáticamente en uno o dos minutos: cabeceras, nombres de archivo,
+enlaces, imágenes, tablas de datos, diagramas y fórmulas. Cada informe se compara además con su
+versión en PDF, para detectar oraciones o cifras omitidas, y las cifras de los datos de
+referencia se cotejan con el informe del que provienen. El resultado figura en la pestaña
+*Actions* y junto a cada cambio: una marca verde indica que todo está en orden; una cruz roja
+enumera los errores con el archivo y la línea que deben corregirse. Los campos admitidos para
+cada tipo de archivo se especifican en la carpeta `esquema/`.
 
 Si un archivo presenta un error de formato, el sitio web lo omite y conserva la versión
 publicada anteriormente. El error se notifica en la sección *Issues* de este repositorio y la
@@ -261,12 +273,20 @@ El factor de planta[^1] incide en la energía firme.
 [^1]: Relación entre la energía generada y la que se generaría a potencia nominal.
 ```
 
-**Diagramas**
+**Gráficos y diagramas**
+
+Los gráficos se escriben en bloques `mermaid` con los valores exactos del informe, y el sitio
+los dibuja. Tipos utilizados: `xychart-beta` (barras y líneas), `pie showData` (participación),
+`gantt` (cronogramas) y `flowchart` (esquemas). Dentro de los diagramas, los números se
+escriben sin separador de miles.
 
 ````markdown
 ```mermaid
-graph TD
-  A[Oferta] --> B[Demanda]
+xychart-beta
+    title "Demanda máxima (MW)"
+    x-axis [2023, 2024, 2025]
+    y-axis "MW" 0 --> 6000
+    bar [4744, 5027, 5280]
 ```
 ````
 
@@ -277,6 +297,9 @@ $$
 \eta = \frac{P_{salida}}{P_{entrada}}
 $$
 ```
+
+El signo `$` usado como moneda se escribe `\$`, para que no se interprete como el comienzo de
+una fórmula. La forma `US$` no requiere este tratamiento.
 
 **Enlaces**
 

@@ -4,7 +4,13 @@
   "title": "Publicación del IPPSE",
   "description": "Cabecera YAML (frontmatter) de un informe o publicación del IPPSE.",
   "type": "object",
-  "required": ["titulo", "fecha", "categoria", "autor", "extracto"],
+  "required": [
+    "titulo",
+    "fecha",
+    "categoria",
+    "autor",
+    "extracto"
+  ],
   "additionalProperties": false,
   "properties": {
     "titulo": {
@@ -19,7 +25,11 @@
     },
     "categoria": {
       "type": "string",
-      "enum": ["diagnostico", "propuesta", "opinion"],
+      "enum": [
+        "diagnostico",
+        "propuesta",
+        "opinion"
+      ],
       "description": "Clasificación temática de la publicación."
     },
     "autor": {
@@ -41,21 +51,26 @@
     },
     "estado": {
       "type": "string",
-      "enum": ["publicado", "proximamente"],
+      "enum": [
+        "publicado",
+        "proximamente"
+      ],
       "default": "publicado",
       "description": "proximamente oculta el enlace al documento (tarjeta sin enlace)."
     },
     "pdf": {
       "type": "string",
-      "description": "Ruta al PDF oficial dentro del sitio (ej. /documentos/informe-2-26.pdf)."
+      "description": "Nombre del PDF oficial guardado en documentos/ (ej. informe-2-26.pdf)."
     },
     "portada": {
       "type": "string",
-      "description": "Imagen de portada, relativa a imagenes/<id>/."
+      "description": "Nombre de la imagen de portada guardada en imagenes/<nombre-del-informe>/."
     },
     "etiquetas": {
       "type": "array",
-      "items": { "type": "string" },
+      "items": {
+        "type": "string"
+      },
       "description": "Palabras clave para búsqueda y SEO."
     },
     "destacado": {

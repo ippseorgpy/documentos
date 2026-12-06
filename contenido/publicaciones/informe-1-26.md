@@ -509,6 +509,8 @@ Su principal objetivo es el aprovechamiento hidroeléctrico del caudal ecológic
 > **Nota importante:** Por prudencia y seguridad en la planificación, para ITAIPU y YACYRETA se han utilizado como disponibilidad de generación de energía para el Periodo 2026-2035 en análisis, valores equivalentes al promedio registrado en los últimos 10 años, cuando a un ciclo de 5 años húmedos siguió un ciclo de 5 años secos; es decir, se supone que podría registrarse un ciclo similar en los próximos años.
 >
 > Así, la disponibilidad utilizada es menor a la que se ha registrado exclusivamente en ciclos de buen caudal del río Paraná, o a promedios históricos extendidos, o a valores de proyecto.
+>
+> No obstante, se deberá tomar la debida precaución ante la eventual repetición de un ciclo seco alrededor del año 2030; en ocasiones de “riesgo de crisis” tal como se está evaluando, considerar la peor posibilidad será una medida de precaución muy recomendada. Por esta razón, será fundamental incorporar nuevas fuentes y preservar la “Reserva Estratégica” conforme opinión del presente Informe del IPPSE y según el plan que sea definido por las autoridades nacionales.
 
 ---
 

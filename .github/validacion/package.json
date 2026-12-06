@@ -1,0 +1,16 @@
+{
+  "name": "validacion-documentos-ippse",
+  "private": true,
+  "description": "Revisión automática del repositorio de documentos del IPPSE.",
+  "type": "module",
+  "scripts": {
+    "validar": "node validar.mjs"
+  },
+  "dependencies": {
+    "ajv": "8.20.0",
+    "jsdom": "26.1.0",
+    "katex": "0.16.22",
+    "mermaid": "12.2.0",
+    "pdfjs-dist": "6.5.438"
+  }
+}

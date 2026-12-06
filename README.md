@@ -24,8 +24,12 @@ aquí publicados.
 | `contenido/sitio/` | Textos de secciones del sitio web: avisos, informe destacado y Comité Ejecutivo. |
 | `documentos/` | Versiones oficiales en PDF de los informes. |
 | `imagenes/` | Figuras e imágenes de las publicaciones, organizadas por informe. |
-| `esquema/` | Especificación técnica de los datos de cada publicación. |
+| `esquema/` | Especificación técnica de la cabecera de cada tipo de documento. |
 | `plantillas/` | Modelos para la redacción de nuevos documentos. |
+| `AGENTS.md` | Instrucciones para asistentes de inteligencia artificial. |
+| `llms.txt` | Índice del contenido para consulta automatizada. |
+| `CITATION.cff` | Datos para citar el repositorio. |
+| `LICENSE` | Licencia CC BY 4.0. |
 
 Todo el contenido se redacta en Markdown, un formato de texto legible sin herramientas
 especiales. Cada archivo incluye al inicio una cabecera con sus datos de referencia: título,
@@ -37,8 +41,9 @@ Expresan la posición institucional del IPPSE únicamente los documentos aprobad
 Ejecutivo o por la Reunión General de Miembros, conforme a los artículos 20 y 21 de los
 Estatutos. Cada informe indica el órgano responsable de su elaboración y su fecha de aprobación.
 
-El texto de cada informe en `contenido/publicaciones/` reproduce íntegramente su versión
-oficial. Los archivos de `documentos/` e `imagenes/` son adjuntos de esos textos y no contienen
+Cada informe de `contenido/publicaciones/` contiene íntegramente la información de su versión
+oficial en PDF, y puede incluir tablas y diagramas que facilitan su lectura. Ante cualquier
+diferencia, prevalece la versión en PDF. Los archivos de `documentos/` e `imagenes/` son adjuntos de esos textos y no contienen
 información adicional.
 
 ## Forma de citar
@@ -59,13 +64,49 @@ procedimiento, los formatos admitidos y los campos de cada tipo de documento se 
 [Guía editorial](GUIA-EDITORIAL.md). La carpeta [`plantillas/`](plantillas/) contiene un modelo
 para cada tipo de documento.
 
-Una vez incorporado un archivo, el sitio web se actualiza en pocos minutos, sin intervención
+Cada cambio se revisa automáticamente en uno o dos minutos; los errores, si los hay, se
+indican con el archivo y la línea que deben corregirse. Una vez incorporado un archivo, el sitio
+web se actualiza dentro de la hora siguiente, sin intervención
 técnica adicional.
+
+## Incorporación de un informe con asistencia de inteligencia artificial
+
+La conversión de un informe en PDF a los archivos de este repositorio puede encargarse a un
+asistente de inteligencia artificial (ChatGPT, Claude, Gemini u otro). Las instrucciones que el
+asistente debe seguir se encuentran en [`AGENTS.md`](AGENTS.md).
+
+1. Se adjunta el PDF del informe en una conversación con el asistente. Si el asistente no puede
+   abrir enlaces, se adjunta también el archivo [`AGENTS.md`](AGENTS.md), descargado de este
+   repositorio.
+2. Se envía la siguiente solicitud:
+
+   > Convierta el informe adjunto en los archivos del repositorio
+   > https://github.com/ippseorgpy/documentos siguiendo las instrucciones de su archivo
+   > AGENTS.md (https://raw.githubusercontent.com/ippseorgpy/documentos/main/AGENTS.md).
+   > Entregue cada archivo con su ruta completa y su contenido, y los pasos para subirlos.
+
+3. Se revisa el resultado y se incorporan los archivos desde GitHub, según los pasos que indica
+   el asistente.
+
+El asistente transcribe el informe sin omitir información y reproduce sus tablas, gráficos y
+fórmulas con los recursos de formato del repositorio. Una vez incorporados los archivos, la
+revisión automática compara el texto con el PDF y señala cualquier oración o cifra que no
+figure en él. La revisión final antes de publicar corresponde a la persona responsable de la
+incorporación.
+
+## Consulta automatizada
+
+Los asistentes de inteligencia artificial y otras herramientas pueden consultar este
+repositorio directamente. El archivo [`llms.txt`](llms.txt) enumera los contenidos principales
+con su dirección en texto plano, y [`AGENTS.md`](AGENTS.md) describe la organización del
+contenido y la forma de citarlo.
 
 ## Uso del contenido
 
-Los contenidos de este repositorio son de autoría del IPPSE y se publican para su consulta y
-difusión. Se autoriza su reproducción total o parcial con mención expresa de la fuente.
+Los contenidos de este repositorio son de autoría del IPPSE y se publican bajo la licencia
+[Creative Commons Atribución 4.0 Internacional (CC BY 4.0)](LICENSE): se autoriza su
+reproducción, distribución y adaptación, total o parcial, para cualquier fin, con mención
+expresa de la fuente y de los cambios realizados.
 
 ## Contacto
 

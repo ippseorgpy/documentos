@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/ippseorgpy/documentos/main/esquema/termino-glosario.schema.json",
+  "title": "Término del glosario del IPPSE",
+  "description": "Cabecera de un archivo de contenido/glosario/. La definición se escribe debajo de la cabecera.",
+  "type": "object",
+  "required": [
+    "termino"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "termino": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Término tal como se muestra."
+    },
+    "sigla": {
+      "type": "string",
+      "description": "Desarrollo de la sigla o denominación en otro idioma."
+    },
+    "relacionados": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Otros términos del glosario, por nombre de archivo sin extensión."
+    }
+  }
+}

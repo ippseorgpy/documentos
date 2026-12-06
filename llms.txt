@@ -1,0 +1,28 @@
+# IPPSE — Repositorio de documentos
+
+> Informes técnicos, datos, glosario y documentos institucionales del Instituto de Profesionales Paraguayos del Sector Eléctrico (IPPSE), asociación civil técnica e independiente fundada en 1993 en Asunción, Paraguay. Es la fuente oficial del contenido de https://ippse.org.py. Todo el contenido está en Markdown, en español.
+
+Los informes de contenido/publicaciones/ contienen íntegramente la información de su versión oficial en PDF (documentos/), con tablas y diagramas que facilitan su lectura; ante cualquier diferencia, prevalece el PDF. Expresan la posición institucional del IPPSE los documentos aprobados por el Comité Ejecutivo o la Reunión General de Miembros. Licencia: CC BY 4.0, con mención expresa de la fuente.
+
+## Instrucciones
+
+- [AGENTS.md](https://raw.githubusercontent.com/ippseorgpy/documentos/main/AGENTS.md): instrucciones para asistentes de IA, incluida la conversión de un informe en PDF a los archivos del repositorio
+- [Guía editorial](https://raw.githubusercontent.com/ippseorgpy/documentos/main/GUIA-EDITORIAL.md): campos y formatos de cada tipo de archivo
+- [Referencia de formato](https://raw.githubusercontent.com/ippseorgpy/documentos/main/plantillas/referencia-de-formato.md): tablas, gráficos Mermaid, fórmulas y notas al pie
+- [Esquemas](https://github.com/ippseorgpy/documentos/tree/main/esquema): cabecera de cada tipo de documento en JSON Schema (publicación, prensa, dato, término del glosario, pregunta frecuente, socio)
+
+## Informes técnicos
+
+- [Informe Técnico Nº 1/26 — Parte I: fuentes actuales](https://raw.githubusercontent.com/ippseorgpy/documentos/main/contenido/publicaciones/informe-1-26.md): disponibilidad de potencia y energía de las fuentes de generación actuales del Paraguay y riesgo de déficit 2026-2035
+- [Informe Técnico Nº 2/26 — Parte II: alternativas de nuevas fuentes](https://raw.githubusercontent.com/ippseorgpy/documentos/main/contenido/publicaciones/informe-2-26.md): hidroeléctricas, solar con baterías, eólica, térmica, nuclear (SMR) e interconexiones, con costos y plazos
+
+## Datos y referencia
+
+- [Datos de referencia](https://github.com/ippseorgpy/documentos/tree/main/contenido/datos): series de cifras extraídas de los informes, en tablas
+- [Glosario](https://github.com/ippseorgpy/documentos/tree/main/contenido/glosario): términos técnicos del sector eléctrico
+- [Preguntas frecuentes](https://github.com/ippseorgpy/documentos/tree/main/contenido/preguntas-frecuentes): respuestas fundamentadas en los informes
+
+## Opcional
+
+- [Documentos institucionales](https://raw.githubusercontent.com/ippseorgpy/documentos/main/contenido/institucional/constitucion.md): constitución, estatutos, reglamento interno y código de ética
+- [Prensa](https://github.com/ippseorgpy/documentos/tree/main/contenido/prensa): comunicados, apariciones en medios y eventos

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/ippseorgpy/documentos/main/esquema/pregunta-frecuente.schema.json",
+  "title": "Pregunta frecuente del IPPSE",
+  "description": "Cabecera de un archivo de contenido/preguntas-frecuentes/. La respuesta se escribe debajo de la cabecera.",
+  "type": "object",
+  "required": [
+    "pregunta"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "pregunta": {
+      "type": "string",
+      "minLength": 5,
+      "description": "Texto de la pregunta."
+    },
+    "orden": {
+      "type": "integer",
+      "description": "Posición en la página (1 = primera)."
+    }
+  }
+}

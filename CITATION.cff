@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Para citar este contenido, indique el informe utilizado y su fecha de aprobación. Forma de cita sugerida en el README."
+type: dataset
+title: "Documentos del Instituto de Profesionales Paraguayos del Sector Eléctrico (IPPSE)"
+abstract: "Informes técnicos, datos de referencia, glosario y documentos institucionales del IPPSE sobre el sector eléctrico del Paraguay. Fuente oficial del contenido de ippse.org.py."
+authors:
+  - name: "Instituto de Profesionales Paraguayos del Sector Eléctrico"
+    alias: "IPPSE"
+    city: "Asunción"
+    country: "PY"
+    website: "https://ippse.org.py"
+license: CC-BY-4.0
+url: "https://ippse.org.py"
+repository-code: "https://github.com/ippseorgpy/documentos"
+keywords:
+  - "sector eléctrico"
+  - "energía"
+  - "Paraguay"
+  - "planificación energética"
+  - "generación eléctrica"

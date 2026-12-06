@@ -24,7 +24,12 @@ citarse más de una vez[^1].
 
 ## Imágenes
 
-![Descripción de la imagen](../../imagenes/informe-2-26/portada.png)
+Solo para fotografías, mapas o figuras que no pueden representarse como tabla o diagrama.
+Se guardan en `imagenes/<nombre-del-informe>/`.
+
+```markdown
+![Trazado de la línea de transmisión de 500 kV](../../imagenes/informe-4-27/figura-1.png)
+```
 
 ## Tablas
 
@@ -42,11 +47,51 @@ citarse más de una vez[^1].
 | 2029 | 7.813 | 8.300 | ALERTA ROJA |
 | Saldo 2029 | | -487 | Déficit |
 
-## Diagramas
+## Gráficos y diagramas
+
+Barras a lo largo del tiempo:
 
 ```mermaid
-graph TD
-  A[Oferta] --> B[Demanda]
+xychart-beta
+    title "Demanda Máxima histórica del S.I.N. (MW)"
+    x-axis [2021, 2022, 2023, 2024, 2025]
+    y-axis "MW" 0 --> 6000
+    bar [3777, 4270, 4744, 5027, 5280]
+```
+
+Participación:
+
+```mermaid
+pie showData
+    title Participación en la Demanda Máxima (MW)
+    "ITAIPU" : 4241
+    "YACYRETÁ" : 1394
+    "ACARAY" : 117
+```
+
+Cronograma:
+
+```mermaid
+gantt
+    title Cronograma estimado de habilitación
+    dateFormat YYYY-MM-DD
+    axisFormat %Y
+    section Alerta
+    Lapso crítico :crit, 2028-01-01, 2030-12-31
+    section Corto plazo
+    Solar con baterías :done, 2027-01-01, 2030-12-31
+```
+
+Esquema con nodos en alerta:
+
+```mermaid
+flowchart LR
+    A["Potencia instalada<br/>8.895 MW"] --> B["Potencia disponible<br/>7.813 MW<br/>ALERTA ROJA"]
+    B --> C["Disponible para planificación<br/>6.250 MW<br/>ALERTA NARANJA"]
+    classDef roja fill:#ffebee,stroke:#d52b1e,color:#8e1b12
+    classDef naranja fill:#fff3e0,stroke:#e67e00,color:#7a3d00
+    class B roja
+    class C naranja
 ```
 
 ## Fórmulas

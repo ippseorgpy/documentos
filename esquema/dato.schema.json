@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/ippseorgpy/documentos/main/esquema/dato.schema.json",
+  "title": "Dato de referencia del IPPSE",
+  "description": "Cabecera de un archivo de contenido/datos/. Debajo se escribe una tabla: con forma \"barras\", una columna de valores; con forma \"rango\", columnas Mínimo y Máximo.",
+  "type": "object",
+  "required": [
+    "titulo",
+    "descripcion",
+    "informe",
+    "forma",
+    "unidad",
+    "orden"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "titulo": {
+      "type": "string",
+      "minLength": 3,
+      "description": "Título del gráfico."
+    },
+    "descripcion": {
+      "type": "string",
+      "minLength": 10,
+      "description": "Lectura del gráfico en una o dos oraciones."
+    },
+    "informe": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Informe del que provienen las cifras, por nombre de archivo sin extensión."
+    },
+    "forma": {
+      "type": "string",
+      "enum": [
+        "barras",
+        "rango"
+      ],
+      "description": "barras: un valor por fila. rango: columnas Mínimo y Máximo."
+    },
+    "unidad": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unidad de medida (MW, GWh/año, años, USD/MWh)."
+    },
+    "orden": {
+      "type": "integer",
+      "description": "Posición en la página Datos."
+    },
+    "referencia": {
+      "type": "integer",
+      "description": "Valor de una línea de referencia vertical, en la unidad del gráfico."
+    },
+    "referenciaTexto": {
+      "type": "string",
+      "description": "Rótulo de la línea de referencia."
+    }
+  }
+}

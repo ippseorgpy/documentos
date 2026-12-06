@@ -43,7 +43,7 @@ Ing. Mario Salinas Alcaráz, Ing. Guillermo Sánchez, Ing. Antonio Adam Nill, In
 - Título Universitario
 - 15 años de experiencia como mínimo en el Sector Eléctrico.
 
-[Descargar el documento original (PDF)](../documentos/constitucion-ippse.pdf)
+[Descargar el documento original (PDF)](https://ippse.org.py/documentos/constitucion-ippse.pdf)
 
 ---
 
