@@ -106,7 +106,9 @@ const explicar = (e) => {
     case 'enum': return `Valor no admitido en «${campo}». Valores posibles: ${e.params.allowedValues.join(', ')}.`;
     case 'pattern': return campo.startsWith('fecha') || campo === 'actualizado'
       ? `La fecha de «${campo}» debe tener la forma AAAA-MM-DD.`
-      : `Formato no válido en «${campo}».`;
+      : /^(informe|informes|relacionados)(\/|$)/.test(campo)
+        ? `Formato no válido en «${campo}»: se escribe el nombre del archivo sin «.md» ni carpeta (por ejemplo, ${campo.startsWith('relacionados') ? 'potencia-instalada' : 'informe-1-26'}).`
+        : `Formato no válido en «${campo}».`;
     case 'type': return `«${campo}» debe ser ${({ integer: 'un número entero', string: 'un texto', array: 'una lista ["…"]', boolean: 'true o false' })[e.params.type] ?? e.params.type}.`;
     case 'minLength': return `«${campo}» es demasiado corto.`;
     case 'maxLength': return `«${campo}» supera los ${e.params.limit} caracteres.`;
@@ -218,6 +220,7 @@ const revisarEnlaces = (archivo, cuerpo, desplazamiento) => {
 const numero = (celda) => Number(String(celda).replace(/[*\s]/g, '').replace(/\./g, '').replace(',', '.'));
 const celdas = (fila) => fila.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
 
+const seriesDatos = [];
 const revisarTablaDatos = (archivo, cuerpo, datos, desplazamiento) => {
   const lineas = cuerpo.split('\n');
   const inicio = lineas.findIndex((l) => l.trim().startsWith('|'));
@@ -235,6 +238,19 @@ const revisarTablaDatos = (archivo, cuerpo, datos, desplazamiento) => {
     }
   }
   if (!filas.length) error(archivo, encabezado.n, 'La tabla no tiene filas de datos.');
+  const columnasEsperadas = datos.forma === 'rango' ? 3 : 2;
+  if (encabezado.celdas.length > columnasEsperadas) {
+    error(archivo, encabezado.n, datos.forma === 'rango'
+      ? 'Con forma: rango, la tabla lleva tres columnas: concepto, Mínimo y Máximo.'
+      : 'Con forma: barras, la tabla lleva dos columnas: concepto y valor. Cada serie de cifras va en un archivo propio.');
+  }
+  // Series de cifras, para detectar datos repetidos entre archivos.
+  for (let c = 1; c < encabezado.celdas.length; c++) {
+    const valores = filas.map((f) => numero(f.celdas[c] ?? ''));
+    if (valores.length >= 3 && valores.every(Number.isFinite)) {
+      seriesDatos.push({ archivo, n: encabezado.n, columna: encabezado.celdas[c], clave: valores.join(';') });
+    }
+  }
   for (const f of filas) {
     const valores = datos.forma === 'rango' ? [f.celdas[1], f.celdas[2]] : [f.celdas[1]];
     if (!f.celdas[0] || valores.some((v) => v === undefined || !Number.isFinite(numero(v)))) {
@@ -324,7 +340,7 @@ for (const [carpeta, esquema] of Object.entries(carpetas)) {
       }
     }
     const informesRef = carpeta === 'contenido/datos' ? [datos.informe] : carpeta === 'contenido/prensa' ? datos.informes ?? [] : [];
-    for (const ref of [informesRef].flat().filter((x) => typeof x === 'string' && x)) {
+    for (const ref of [informesRef].flat().filter((x) => typeof x === 'string' && x).map((x) => x.replace(/.md$/, ''))) {
       if (!existe(`contenido/publicaciones/${ref}.md`)) error(archivo, 1, `El informe «${ref}» no existe en contenido/publicaciones/.`);
     }
     if (carpeta === 'contenido/glosario') {
@@ -344,6 +360,18 @@ for (const [carpeta, esquema] of Object.entries(carpetas)) {
     const prosa = sinCodigo(cuerpo, lista);
     revisarFormulas(archivo, prosa, desplazamiento);
     revisarEnlaces(archivo, prosa, desplazamiento);
+  }
+}
+
+// Datos repetidos: la misma serie de cifras en dos archivos de contenido/datos/.
+const porClave = new Map();
+for (const s of seriesDatos) porClave.set(s.clave, [...(porClave.get(s.clave) ?? []), s]);
+for (const grupo of porClave.values()) {
+  const archivos = [...new Set(grupo.map((s) => s.archivo))];
+  if (archivos.length < 2) continue;
+  for (const s of grupo) {
+    const otros = archivos.filter((a) => a !== s.archivo).join(', ');
+    error(s.archivo, s.n, `La serie «${s.columna}» repite las mismas cifras que ${otros}. Si la serie ya existe, no se crea otro archivo.`);
   }
 }
 

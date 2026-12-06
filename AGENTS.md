@@ -211,10 +211,49 @@ Codificación UTF-8. Finales de línea LF.
   orden del PDF. `orden` es el número siguiente al mayor ya usado en la carpeta. Si ya existe un
   archivo con la misma serie, no se crea otro. Los valores que no admiten la forma de la tabla
   (por ejemplo, «5 a 6 años c/u; totalidad: 15 a 20 años») se dejan fuera del dato.
+
+  ```markdown
+  ---
+  titulo: "Consumo de energía histórico del sistema (2010-2025)"
+  descripcion: "Lectura del gráfico en una o dos oraciones, con cifras del informe."
+  informe: informe-1-26
+  forma: barras
+  unidad: "GWh"
+  orden: 9
+  ---
+  Qué miden las cifras y en qué unidad. Fuente original, si el informe la indica.
+
+  | Año | Consumo anual |
+  |---|---|
+  | 2010 | 10.198 |
+  | 2011 | 11.020 |
+  ```
+
+  Todos los campos son obligatorios. `informe` es el nombre del archivo **sin** `.md`. Con
+  `forma: barras` la tabla tiene exactamente dos columnas (concepto y un valor); dos series
+  (por ejemplo, potencia y energía) van en dos archivos. Con `forma: rango` las columnas son
+  concepto, `Mínimo` y `Máximo`. Los valores son solo números (`1.550`, `39,7`), sin unidades;
+  una celda sin valor en el PDF («—») no se convierte en `0`: esa fila se omite del dato. Si el
+  asistente no puede consultar la carpeta, indica a la persona que verifique que la serie no
+  exista y que ajuste `orden`; la revisión automática señala además las series repetidas.
 - **Glosario** (`contenido/glosario/`): un archivo por término nuevo, con el formato de
   [`plantillas/termino-glosario.md`](plantillas/termino-glosario.md). Antes de crear uno, se
   verifica que el término no exista ya. La definición se basa en el informe y se redacta en una
   o dos oraciones.
+
+  ```markdown
+  ---
+  termino: "Margen de Reserva de Generación"
+  sigla: "MRG"
+  relacionados: ["lapso-critico", "deficit"]
+  ---
+  Definición del término, en una o dos oraciones.
+  ```
+
+  Solo se admiten esos tres campos (no lleva `informe`). `sigla` y `relacionados` son
+  opcionales; `relacionados` lista nombres de archivo del glosario, sin `.md`. Si el término es
+  la sigla misma (por ejemplo, `ANDE`), `sigla` contiene su desarrollo. El nombre del archivo es
+  el término en minúsculas, sin tildes y con guiones (`margen-de-reserva-de-generacion.md`).
 
 ### 1.6 Verificación antes de entregar
 
