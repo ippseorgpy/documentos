@@ -273,16 +273,17 @@ conversación), entrega:
 
 1. La lista de archivos, con la ruta completa de cada uno.
 2. El contenido completo de cada archivo de texto, en un bloque de código por archivo, listo para
-   copiar. Para archivos existentes que se modifican (`ultima-hora.md`, `informe-destacado.md`),
-   el archivo completo ya modificado, partiendo de su versión actual en
-   `https://raw.githubusercontent.com/ippseorgpy/documentos/main/<ruta>`. Si no puede leerla,
-   entrega solo la línea que se agrega e indica dónde va.
+   copiar. Para archivos existentes que reúnen varios elementos (`ultima-hora.md`,
+   `informe-destacado.md`, `comision-directiva.md`, `equipo.md`, `constitucion.md`), **nunca el
+   archivo completo**: solo las líneas que se agregan o cambian, indicando con precisión dónde van
+   (por ejemplo, «al comienzo de la lista, antes de la primera línea que empieza con `- **`») y
+   qué líneas se reemplazan, si las hay. El resto del archivo no se toca.
 3. Los pasos para incorporarlos desde la página del repositorio en GitHub:
    - Archivo nuevo: **Add file › Create new file**, escribir la ruta completa en el nombre
      (por ejemplo, `contenido/publicaciones/informe-4-27.md`), pegar el contenido y confirmar con
      **Commit changes**.
-   - Archivo existente: abrirlo, usar el ícono del lápiz (**Edit this file**), reemplazar el
-     contenido y confirmar con **Commit changes**.
+   - Archivo existente: abrirlo, usar el ícono del lápiz (**Edit this file**), insertar o
+     cambiar solo las líneas indicadas, sin borrar el resto, y confirmar con **Commit changes**.
    - PDF e imágenes: entrar en la carpeta (`documentos/` o `imagenes/informe-N-AA/`), usar
      **Add file › Upload files**, arrastrar los archivos y confirmar con **Commit changes**.
 4. Las observaciones sobre fragmentos dudosos o ilegibles, si las hubiera.
