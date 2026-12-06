@@ -65,9 +65,8 @@ procedimiento, los formatos admitidos y los campos de cada tipo de documento se 
 para cada tipo de documento.
 
 Cada cambio se revisa automáticamente en uno o dos minutos; los errores, si los hay, se
-indican con el archivo y la línea que deben corregirse. Una vez incorporado un archivo, el sitio
-web se actualiza dentro de la hora siguiente, sin intervención
-técnica adicional.
+indican con el archivo y la línea que deben corregirse. El sitio web incorpora los cambios en
+su actualización diaria, por la mañana, sin intervención técnica adicional.
 
 ## Incorporación de un informe con asistencia de inteligencia artificial
 

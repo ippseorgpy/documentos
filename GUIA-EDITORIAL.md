@@ -25,8 +25,8 @@ Instituto de Profesionales Paraguayos del Sector Eléctrico (IPPSE).
 
 1. Se copia la plantilla correspondiente de la carpeta `plantillas/` a la carpeta de destino.
 2. Se completan los datos de la cabecera y el texto del documento.
-3. Se incorporan los cambios al repositorio. El sitio web se actualiza dentro de la hora
-   siguiente.
+3. Se incorporan los cambios al repositorio. El sitio web incorpora los cambios en su
+   actualización diaria, por la mañana.
 
 La conversión de un informe en PDF puede encargarse a un asistente de inteligencia
 artificial, según el procedimiento descrito en el [README](README.md#incorporación-de-un-informe-con-asistencia-de-inteligencia-artificial).

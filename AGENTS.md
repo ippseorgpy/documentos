@@ -260,7 +260,8 @@ que provienen. Una omisión se informa como error, con la página del PDF. El re
 y una cruz roja enumera los errores, con el archivo y la línea. La misma revisión puede
 ejecutarse localmente con `cd .github/validacion && npm ci && node validar.mjs`.
 
-El sitio se actualiza dentro de la hora siguiente. Si algún archivo tiene un error de formato, el
+El sitio incorpora los cambios en su actualización diaria, por la mañana. Si algún archivo tiene
+un error de formato, el
 sitio lo omite, conserva la versión anterior y abre un aviso en la sección *Issues* del
 repositorio con la descripción del problema.
 
