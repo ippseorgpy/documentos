@@ -41,12 +41,13 @@ const aviso = (a, l, m) => informar('advertencia', a, l, m);
 
 const leerCabecera = (archivo, texto, opcional = false) => {
   const m = texto.replace(/^﻿/, '').match(/^---\r?\n([\s\S]*?)\r?\n---(\r?\n|$)/);
-  if (!m && opcional) return { datos: {}, cuerpo: texto, desplazamiento: 0 };
+  if (!m && opcional) return { datos: {}, lineas: {}, cuerpo: texto, desplazamiento: 0 };
   if (!m) {
     error(archivo, 1, 'Falta la cabecera: el archivo debe comenzar con una línea "---", los campos y otra línea "---".');
     return null;
   }
   const datos = {};
+  const lineas = {}; // línea de cada campo, para señalarla en los mensajes
   m[1].split(/\r?\n/).forEach((linea, i) => {
     const n = i + 2;
     const limpia = linea.trim();
@@ -61,6 +62,7 @@ const leerCabecera = (archivo, texto, opcional = false) => {
       return;
     }
     const clave = limpia.slice(0, j).trim();
+    lineas[clave] = n;
     let valor = limpia.slice(j + 1).trim();
     if (valor === '|' || valor === '>' || valor === '|-' || valor === '>-') {
       error(archivo, n, `El campo «${clave}» debe escribirse completo en una sola línea.`);
@@ -75,7 +77,7 @@ const leerCabecera = (archivo, texto, opcional = false) => {
     else datos[clave] = valor;
   });
   const lineasCabecera = m[0].split(/\r?\n/).length - 1;
-  return { datos, cuerpo: texto.slice(m[0].length), desplazamiento: lineasCabecera };
+  return { datos, lineas, cuerpo: texto.slice(m[0].length), desplazamiento: lineasCabecera };
 };
 
 // --- Esquemas ----------------------------------------------------------------
@@ -270,10 +272,15 @@ const revisarTablaDatos = (archivo, cuerpo, datos, desplazamiento) => {
   }
 };
 
+/** Línea de un campo de la cabecera; si falta, la línea "---" que cierra la cabecera (donde agregarlo). */
+const lineaCampo = (cabecera, campo) => cabecera.lineas?.[campo] ?? (cabecera.desplazamiento || 1);
+
 // --- Archivos del sitio --------------------------------------------------------
 
-const revisarSitio = (archivo, datos, cuerpo, desplazamiento) => {
-  if (!datos.titulo) error(archivo, 1, 'Falta el campo obligatorio «titulo».');
+const revisarSitio = (archivo, cabecera) => {
+  const { datos, cuerpo, desplazamiento } = cabecera;
+  const lin = (campo) => lineaCampo(cabecera, campo);
+  if (!datos.titulo) error(archivo, lin('titulo'), 'Falta el campo obligatorio «titulo».');
   const nombre = path.basename(archivo, '.md');
   if (nombre === 'ultima-hora') {
     const tipos = ['Alerta', 'Informe', 'Evento', 'Comunicado'];
@@ -287,10 +294,10 @@ const revisarSitio = (archivo, datos, cuerpo, desplazamiento) => {
   }
   if (nombre === 'informe-destacado') {
     for (const campo of ['informe', 'numero', 'parte', 'aprobado', 'periodo']) {
-      if (!datos[campo]) error(archivo, 1, `Falta el campo «${campo}».`);
+      if (!datos[campo]) error(archivo, lin(campo), `Falta el campo «${campo}».`);
     }
     if (datos.informe && !existe(`contenido/publicaciones/${datos.informe}.md`)) {
-      error(archivo, 1, `El informe destacado «${datos.informe}» no existe en contenido/publicaciones/.`);
+      error(archivo, lin('informe'), `El informe destacado «${datos.informe}» no existe en contenido/publicaciones/.`);
     }
     for (const seccion of ['Bajada', 'Desafíos', 'Cifras', 'Alternativas', 'Cambio de paradigma']) {
       if (!new RegExp(`^##\\s+${seccion}\\s*$`, 'mi').test(cuerpo)) aviso(archivo, 1, `Falta la sección «## ${seccion}».`);
@@ -312,6 +319,7 @@ for (const [carpeta, esquema] of Object.entries(carpetas)) {
     const cabecera = leerCabecera(archivo, texto, carpeta === 'contenido/institucional');
     if (!cabecera) continue;
     const { datos, cuerpo, desplazamiento } = cabecera;
+    const lin = (campo) => lineaCampo(cabecera, campo);
 
     if (esquema) {
       const validar = esquemas[esquema];
@@ -319,21 +327,22 @@ for (const [carpeta, esquema] of Object.entries(carpetas)) {
         for (const e of validar.errors) {
           const mensaje = explicar(e);
           if (!mensaje) continue;
-          (e.keyword === 'additionalProperties' ? aviso : error)(archivo, 1, mensaje);
+          const campo = e.params?.missingProperty ?? e.params?.additionalProperty ?? e.instancePath.split('/')[1];
+          (e.keyword === 'additionalProperties' ? aviso : error)(archivo, lin(campo), mensaje);
         }
       }
     }
-    if (carpeta === 'contenido/sitio') revisarSitio(archivo, datos, cuerpo, desplazamiento);
-    if (carpeta === 'contenido/publicaciones') publicaciones.set(f.replace(/\.md$/, ''), { archivo, datos });
+    if (carpeta === 'contenido/sitio') revisarSitio(archivo, cabecera);
+    if (carpeta === 'contenido/publicaciones') publicaciones.set(f.replace(/\.md$/, ''), { archivo, datos, cabecera });
 
     // Referencias a otros archivos del repositorio.
     if (carpeta === 'contenido/publicaciones') {
       const id = f.replace(/\.md$/, '');
       if (datos.pdf && !/^(https?:)?\//.test(datos.pdf) && !existe(`documentos/${datos.pdf.replace(/^(\.\/)?(documentos\/)?/, '')}`)) {
-        error(archivo, 1, `El PDF «${datos.pdf}» no existe en documentos/.`);
+        error(archivo, lin('pdf'), `El PDF «${datos.pdf}» no existe en documentos/.`);
       }
       if (datos.portada && !existe(`imagenes/${id}/${datos.portada}`)) {
-        error(archivo, 1, `La portada «${datos.portada}» no existe en imagenes/${id}/.`);
+        error(archivo, lin('portada'), `La portada «${datos.portada}» no existe en imagenes/${id}/.`);
       }
       if (datos.estado !== 'proximamente' && cuerpo.trim().length < 200) {
         aviso(archivo, desplazamiento + 1, 'El texto es muy breve para un informe publicado. ¿Corresponde estado: proximamente?');
@@ -341,11 +350,11 @@ for (const [carpeta, esquema] of Object.entries(carpetas)) {
     }
     const informesRef = carpeta === 'contenido/datos' ? [datos.informe] : carpeta === 'contenido/prensa' ? datos.informes ?? [] : [];
     for (const ref of [informesRef].flat().filter((x) => typeof x === 'string' && x).map((x) => x.replace(/.md$/, ''))) {
-      if (!existe(`contenido/publicaciones/${ref}.md`)) error(archivo, 1, `El informe «${ref}» no existe en contenido/publicaciones/.`);
+      if (!existe(`contenido/publicaciones/${ref}.md`)) error(archivo, lin(carpeta === 'contenido/datos' ? 'informe' : 'informes'), `El informe «${ref}» no existe en contenido/publicaciones/.`);
     }
     if (carpeta === 'contenido/glosario') {
       for (const ref of Array.isArray(datos.relacionados) ? datos.relacionados : []) {
-        if (!existe(`contenido/glosario/${ref}.md`)) error(archivo, 1, `El término relacionado «${ref}» no existe en contenido/glosario/.`);
+        if (!existe(`contenido/glosario/${ref}.md`)) error(archivo, lin('relacionados'), `El término relacionado «${ref}» no existe en contenido/glosario/.`);
       }
     }
     if (carpeta === 'contenido/datos' && (datos.forma === 'barras' || datos.forma === 'rango')) {
@@ -396,7 +405,7 @@ for (const [id, p] of publicaciones) {
 // Un solo informe destacado.
 const destacados = [...publicaciones.values()].filter((p) => p.datos.destacado === true);
 if (destacados.length > 1) {
-  for (const p of destacados) aviso(p.archivo, 1, `Hay ${destacados.length} informes con destacado: true; normalmente se destaca uno solo.`);
+  for (const p of destacados) aviso(p.archivo, lineaCampo(p.cabecera, 'destacado'), `Hay ${destacados.length} informes con destacado: true; normalmente se destaca uno solo.`);
 }
 
 // Adjuntos: nombres y tamaño.
@@ -412,7 +421,7 @@ for (const carpeta of ['documentos', ...(existe('imagenes') ? readdirSync(path.j
 }
 for (const [id, p] of publicaciones) {
   if (p.datos.estado !== 'proximamente' && p.datos.pdf === undefined && existe(`documentos/${id}.pdf`)) {
-    aviso(p.archivo, 1, `Existe documentos/${id}.pdf pero la cabecera no tiene el campo pdf.`);
+    aviso(p.archivo, lineaCampo(p.cabecera, 'pdf'), `Existe documentos/${id}.pdf pero la cabecera no tiene el campo pdf.`);
   }
 }
 
