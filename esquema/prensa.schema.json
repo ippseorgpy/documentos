@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/ippseorgpy/documentos/main/esquema/prensa.schema.json",
+  "$id": "https://raw.githubusercontent.com/ippseorg/documentos/main/esquema/prensa.schema.json",
   "title": "Entrada de prensa del IPPSE",
   "description": "Cabecera de un archivo de contenido/prensa/: comunicado, aparición en medios o evento.",
   "type": "object",

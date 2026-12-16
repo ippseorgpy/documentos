@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/ippseorgpy/documentos/main/esquema/dato.schema.json",
+  "$id": "https://raw.githubusercontent.com/ippseorg/documentos/main/esquema/dato.schema.json",
   "title": "Dato de referencia del IPPSE",
   "description": "Cabecera de un archivo de contenido/datos/. Debajo se escribe una tabla: con forma \"barras\", una columna de valores; con forma \"rango\", columnas Mínimo y Máximo.",
   "type": "object",

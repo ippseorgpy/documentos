@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/ippseorgpy/documentos/main/esquema/pregunta-frecuente.schema.json",
+  "$id": "https://raw.githubusercontent.com/ippseorg/documentos/main/esquema/pregunta-frecuente.schema.json",
   "title": "Pregunta frecuente del IPPSE",
   "description": "Cabecera de un archivo de contenido/preguntas-frecuentes/. La respuesta se escribe debajo de la cabecera.",
   "type": "object",

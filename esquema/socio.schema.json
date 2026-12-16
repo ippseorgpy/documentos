@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/ippseorgpy/documentos/main/esquema/socio.schema.json",
+  "$id": "https://raw.githubusercontent.com/ippseorg/documentos/main/esquema/socio.schema.json",
   "title": "Socio del IPPSE",
   "description": "Cabecera de un archivo de contenido/socios/. Solo se publican socios que autorizaron por escrito la publicación de su nombre.",
   "type": "object",

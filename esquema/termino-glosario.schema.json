@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/ippseorgpy/documentos/main/esquema/termino-glosario.schema.json",
+  "$id": "https://raw.githubusercontent.com/ippseorg/documentos/main/esquema/termino-glosario.schema.json",
   "title": "Término del glosario del IPPSE",
   "description": "Cabecera de un archivo de contenido/glosario/. La definición se escribe debajo de la cabecera.",
   "type": "object",

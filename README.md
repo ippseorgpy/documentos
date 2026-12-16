@@ -80,8 +80,8 @@ asistente debe seguir se encuentran en [`AGENTS.md`](AGENTS.md).
 2. Se envía la siguiente solicitud:
 
    > Convierta el informe adjunto en los archivos del repositorio
-   > https://github.com/ippseorgpy/documentos siguiendo las instrucciones de su archivo
-   > AGENTS.md (https://raw.githubusercontent.com/ippseorgpy/documentos/main/AGENTS.md).
+   > https://github.com/ippseorg/documentos siguiendo las instrucciones de su archivo
+   > AGENTS.md (https://raw.githubusercontent.com/ippseorg/documentos/main/AGENTS.md).
    > Entregue cada archivo con su ruta completa y su contenido, y los pasos para subirlos.
 
 3. Se revisa el resultado y se incorporan los archivos desde GitHub, según los pasos que indica

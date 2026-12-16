@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/ippseorgpy/documentos/main/esquema/publicacion.schema.json",
+  "$id": "https://raw.githubusercontent.com/ippseorg/documentos/main/esquema/publicacion.schema.json",
   "title": "Publicación del IPPSE",
   "description": "Cabecera YAML (frontmatter) de un informe o publicación del IPPSE.",
   "type": "object",

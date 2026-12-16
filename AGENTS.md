@@ -5,8 +5,8 @@ de programación y herramientas similares) que trabajen con el repositorio de do
 Instituto de Profesionales Paraguayos del Sector Eléctrico (IPPSE). Las personas encontrarán la
 misma información, con más detalle, en la [Guía editorial](GUIA-EDITORIAL.md).
 
-Repositorio: <https://github.com/ippseorgpy/documentos>
-Archivos en texto plano: `https://raw.githubusercontent.com/ippseorgpy/documentos/main/<ruta>`
+Repositorio: <https://github.com/ippseorg/documentos>
+Archivos en texto plano: `https://raw.githubusercontent.com/ippseorg/documentos/main/<ruta>`
 Sitio web que se genera a partir de este repositorio: <https://ippse.org.py>
 
 ## 1. Tarea principal: convertir un informe en PDF
@@ -24,8 +24,8 @@ archivos que deben incorporarse al repositorio. Antes de comenzar, lea:
    `contenido/glosario/`, para no duplicar contenido existente.
 
 Un asistente sin copia local del repositorio puede leer cualquier archivo en
-`https://raw.githubusercontent.com/ippseorgpy/documentos/main/<ruta>` y la lista de una carpeta
-en `https://github.com/ippseorgpy/documentos/tree/main/<carpeta>`.
+`https://raw.githubusercontent.com/ippseorg/documentos/main/<ruta>` y la lista de una carpeta
+en `https://github.com/ippseorg/documentos/tree/main/<carpeta>`.
 
 ### 1.1 Regla fundamental: no se omite información
 
