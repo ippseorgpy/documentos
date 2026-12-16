@@ -59,8 +59,15 @@ Ejemplo:
 
 ## Publicación de nuevos contenidos
 
-La incorporación de documentos está a cargo de las personas autorizadas por el IPPSE. El
-procedimiento, los formatos admitidos y los campos de cada tipo de documento se describen en la
+La incorporación de documentos está a cargo de las personas autorizadas por el IPPSE, que
+integran el equipo de editores de la organización [ippseorg](https://github.com/ippseorg) en
+GitHub. Cada persona trabaja con su propia cuenta, de modo que el historial registra la autoría
+de cada cambio. Solo los integrantes del equipo pueden modificar archivos, crear ramas y abrir
+solicitudes de cambio (*pull requests*); cualquier persona puede consultar, descargar o copiar
+el contenido en los términos de su licencia. Las solicitudes de acceso se dirigen a
+contacto@ippse.org.py.
+
+El procedimiento, los formatos admitidos y los campos de cada tipo de documento se describen en la
 [Guía editorial](GUIA-EDITORIAL.md). La carpeta [`plantillas/`](plantillas/) contiene un modelo
 para cada tipo de documento.
 

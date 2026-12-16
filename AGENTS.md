@@ -278,7 +278,9 @@ conversación), entrega:
    archivo completo**: solo las líneas que se agregan o cambian, indicando con precisión dónde van
    (por ejemplo, «al comienzo de la lista, antes de la primera línea que empieza con `- **`») y
    qué líneas se reemplazan, si las hay. El resto del archivo no se toca.
-3. Los pasos para incorporarlos desde la página del repositorio en GitHub:
+3. Los pasos para incorporarlos desde la página del repositorio en GitHub (requieren una cuenta
+   del equipo de editores de la organización `ippseorg`; sin ese permiso, GitHub no permite
+   confirmar cambios ni abrir *pull requests*):
    - Archivo nuevo: **Add file › Create new file**, escribir la ruta completa en el nombre
      (por ejemplo, `contenido/publicaciones/informe-4-27.md`), pegar el contenido y confirmar con
      **Commit changes**.
